@@ -7,8 +7,13 @@ export const metadata = pageMeta({
   path: '/talks',
 });
 
-// Add the TEDxYarram talk (with the live piano requests) here once it's on YouTube
 const TALKS = [
+  {
+    id: 'tvYKI7Rdvek',
+    eyebrow: 'TEDx Talk',
+    title: 'Don\'t Wait For Courage',
+    meta: 'TEDxYarram: full talk',
+  },
   {
     id: 'WhESr1RYXNw',
     eyebrow: 'TEDx Talk',

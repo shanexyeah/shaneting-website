@@ -29,6 +29,7 @@ const OFFERINGS = [
 ];
 
 const TALKS = [
+  { id: 'tvYKI7Rdvek', caption: 'TEDxYarram, full talk' },
   { id: 'WhESr1RYXNw', caption: 'TEDx, full talk' },
   { id: 'yuuRUg8szmM', caption: 'Knox Grammar School, Year 8 keynote' },
   { id: 'NDJPY77ACyA', caption: 'TARA Anglican School, Year 9 keynote' },
@@ -88,9 +89,9 @@ export default function Home() {
       {/* ===== TEDX TALK ===== */}
       <section className="intro" id="watch">
         <p className="eyebrow center">Watch Shane live</p>
-        <h2 className="display-2 center">Start before you<br />feel ready</h2>
+        <h2 className="display-2 center">Don&apos;t Wait For Courage</h2>
         <div className="intro-video" data-reveal>
-          <VideoPoster id="WhESr1RYXNw" poster="/tedx-stage.jpg" title="Shane Ting | TEDx Talk" />
+          <VideoPoster id="tvYKI7Rdvek" title="Shane Ting | TEDxYarram" />
         </div>
       </section>
 
