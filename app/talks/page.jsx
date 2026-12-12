@@ -18,7 +18,7 @@ const TALKS = [
     id: 'WhESr1RYXNw',
     eyebrow: 'TEDx Talk',
     title: 'Shane on the TED stage',
-    meta: 'TEDxUniversityOfSydney: full talk',
+    meta: 'TEDx University Of Sydney: full talk',
   },
   {
     id: 'yuuRUg8szmM',

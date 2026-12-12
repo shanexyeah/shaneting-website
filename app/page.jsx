@@ -30,7 +30,7 @@ const OFFERINGS = [
 
 const TALKS = [
   { id: 'tvYKI7Rdvek', caption: 'TEDxYarram, full talk' },
-  { id: 'WhESr1RYXNw', caption: 'TEDxUniversityOfSydney, full talk' },
+  { id: 'WhESr1RYXNw', caption: 'TEDx University Of Sydney, full talk' },
   { id: 'yuuRUg8szmM', caption: 'Knox Grammar School, Year 8 keynote' },
   { id: 'NDJPY77ACyA', caption: 'TARA Anglican School, Year 9 keynote' },
   { id: 'z2j07G0d57M', caption: 'Storytelling workshop, participant reactions' },
