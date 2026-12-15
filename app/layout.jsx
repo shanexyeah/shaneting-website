@@ -31,6 +31,7 @@ export default function RootLayout({ children }) {
             <div className="footer-links">
               <Link href="/">Home</Link>
               <Link href="/keynotes">Keynotes</Link>
+              <Link href="/graduate-programs">Graduate Programs</Link>
               <Link href="/talks">Talks</Link>
               <Link href="/about">About</Link>
               <Link href="/schools-community">Schools &amp; Community</Link>
@@ -39,7 +40,7 @@ export default function RootLayout({ children }) {
             <div className="footer-cards">
               <Link href="/contact" className="footer-card">
                 <span className="footer-card-title">Book Shane <Chevron /></span>
-                <span>Keynotes and workshops on performing under pressure, for conferences, companies, leaders and graduate programs.</span>
+                <span>Keynotes and workshops on performing under pressure and speaking up, for conferences, companies, leaders and graduate programs.</span>
               </Link>
               <a href="mailto:shane@shaneting.com" className="footer-card">
                 <span className="footer-card-title">Email <Chevron /></span>

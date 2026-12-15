@@ -113,9 +113,13 @@ export default function About() {
               And I know what that feels like, because I&apos;ve been there.
             </p>
             <p>
-              Through my keynotes and workshops, I help people perform under
-              pressure: the pitch, the hard conversation, the moment they&apos;re
-              not sure they&apos;re ready.
+              I spent years studying communication because I was the person who
+              stayed quiet in the room. Now I help people say the thing
+              they&apos;re holding back, to the board, the client or the partner.
+            </p>
+            <p>
+              That&apos;s what my keynotes and workshops are for: the pitch, the
+              hard conversation, the moment you&apos;re not sure you&apos;re ready.
             </p>
             <p>
               It&apos;s practical, not motivational. People leave with a way to

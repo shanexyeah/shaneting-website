@@ -5,7 +5,7 @@ import { TAGLINE, pageMeta } from '../lib/seo';
 
 export const metadata = pageMeta({
   title: `Keynotes | Shane Ting | ${TAGLINE}`,
-  description: 'Four keynotes on performing under pressure, for conferences, sales and client-facing teams, leaders and graduate programs.',
+  description: 'Four keynotes on performing under pressure and speaking up, for conferences, sales and client-facing teams, leaders and graduate programs.',
   path: '/keynotes',
 });
 
@@ -24,6 +24,7 @@ const KEYNOTES = [
     subtitle: 'Backing Yourself in Front of Clients',
     audience: 'Sales, BD and client-facing teams, business networks, chambers of commerce',
     problem: 'Deals are lost in the moments people hesitate: the call not made, the discount offered before anyone asked, the room worked from the edges.',
+    extra: 'It\'s not only for sales. The same hesitation shows up when you ask a stakeholder for budget, push back on a deadline or tell a client no.',
     moments: ['The cold call', 'The price conversation', 'Walking up to a stranger at a networking event'],
     quote: 'Tommy',
     image: { src: '/keynote-the-ask.jpg', alt: 'Shane Ting speaking on stage' },
@@ -31,16 +32,18 @@ const KEYNOTES = [
   {
     title: 'Say It in the Room',
     audience: 'Leaders, HR and people & culture teams building a speak-up culture',
-    problem: 'Most problems are known by someone in the room long before anyone raises them. Psychological safety is the policy. Saying it out loud is the behaviour.',
+    problem: 'Someone usually spots the problem early. This talk is about making sure they say it. Psychological safety is the policy. Saying it out loud is the behaviour.',
     moments: ['Raising a risk early', 'Challenging a senior colleague', 'Giving honest feedback'],
     image: { src: '/keynote-say-it.jpg', alt: 'Shane Ting speaking to a full room of workshop participants' },
   },
   {
     title: 'Your First Note',
-    subtitle: 'Backing Yourself Early',
+    subtitle: 'Speaking Up Early',
     audience: 'Graduate programs and early-career cohorts',
-    problem: 'Graduates often go quiet in their first year, waiting until they feel qualified. That\'s when the habit sets.',
-    moments: ['Asking the question everyone\'s thinking', 'Presenting to a partner or director', 'Owning a mistake early'],
+    problem: 'Grads usually know what they want to say. Saying it with senior people watching is the hard part.',
+    moments: ['Asking the question in a room of directors', 'Presenting your work to a partner', 'Pushing back on a client\'s assumption'],
+    timing: 'Ideal for February inductions and mid-year intakes.',
+    more: { href: '/graduate-programs', label: 'See how it runs for graduate programs →' },
     image: { src: '/keynote-your-first-note.jpg', alt: 'Shane Ting on the TEDxYarram stage in front of a slide reading FEAR' },
   },
 ];
@@ -52,13 +55,13 @@ export default function Keynotes() {
       <section className="page-hero">
         <div className="container">
           <p className="eyebrow">Keynotes</p>
-          <h1>Four talks. One skill: <em>performing under pressure.</em></h1>
+          <h1>Four talks. One skill: <em>backing yourself when people are watching.</em></h1>
           <p className="page-hero-sub">
             Every keynote runs on the same method, Fear + Action: you don&apos;t
             wait to feel ready, you act and the confidence follows. Each one is
             built around the pressure moments your people actually face.
           </p>
-          <p className="page-hero-meta">60-minute keynotes. Each is also available as a workshop.</p>
+          <p className="page-hero-meta">60-minute keynotes.</p>
         </div>
       </section>
 
@@ -67,7 +70,7 @@ export default function Keynotes() {
           {KEYNOTES.map((k, i) => {
             const quote = k.quote && findTestimonial(k.quote);
             return (
-              <article className="keynote" key={k.title} data-reveal>
+              <article className="keynote" id={k.title.toLowerCase().replace(/\s+/g, '-')} key={k.title} data-reveal>
                 <div className="keynote-head">
                   <span className="keynote-num">0{i + 1}</span>
                   <h2>{k.title}</h2>
@@ -78,10 +81,14 @@ export default function Keynotes() {
                 <div className="keynote-body">
                   <h3>The problem</h3>
                   <p>{k.problem}</p>
+                  {k.extra && <p>{k.extra}</p>}
                   <h3>The pressure moments</h3>
                   <ul className="keynote-moments">
                     {k.moments.map((m) => <li key={m}>{m}</li>)}
                   </ul>
+                  {k.timing && <p className="keynote-extra">{k.timing}</p>}
+                  {k.more && <p className="keynote-extra"><Link href={k.more.href} className="text-link">{k.more.label}</Link></p>}
+                  <p className="keynote-workshop">Also available as a half-day communication workshop.</p>
                   {quote && (
                     <figure className="keynote-quote">
                       <blockquote>&ldquo;{quote.quote.split('\n\n')[0]}&rdquo;</blockquote>

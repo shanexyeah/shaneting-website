@@ -5,8 +5,10 @@ import SocialLinks from './SocialLinks';
 
 const LINKS = [
   { href: '/keynotes', label: 'Keynotes' },
+  { href: '/graduate-programs', label: 'Graduate Programs', short: 'Graduates' },
   { href: '/talks', label: 'Talks' },
   { href: '/about', label: 'About' },
+  { href: '/schools-community', label: 'Schools & Community', short: 'Schools' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -38,7 +40,11 @@ export default function Nav() {
       <nav className={`nav${scrolled ? ' scrolled' : ''}`}>
         <Link href="/" className="nav-logo" onClick={closeMenu}>Shane Ting</Link>
         <div className="nav-links">
-          {LINKS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href}>
+              {l.short ? <><span className="nav-label-full">{l.label}</span><span className="nav-label-short">{l.short}</span></> : l.label}
+            </Link>
+          ))}
         </div>
         <Link href="/contact" className="nav-cta">Check availability</Link>
         <button

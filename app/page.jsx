@@ -1,22 +1,38 @@
 import Link from 'next/link';
-import TestimonialsSection from './components/TestimonialsSection';
+import TestimonialsSection, { findTestimonial } from './components/TestimonialsSection';
 import ScrollReveal from './components/ScrollReveal';
 import Carousel from './components/Carousel';
 import VideoPoster from './components/VideoPoster';
-import { TAGLINE } from './lib/seo';
+import { TAGLINE, pageMeta } from './lib/seo';
 
-// Home uses the site-wide default title, description and share tags from layout.jsx
+export const metadata = pageMeta({
+  title: 'Shane Ting | TEDx Speaker | Performance Under Pressure & Speaking Up',
+  description: 'Australian TEDx speaker Shane Ting helps people perform under pressure and speak up: the pitch, the board presentation, the hard conversation with a client.',
+});
+
+const MOMENTS = [
+  { moment: 'Presenting to senior people', keynote: 'Play the First Note', href: '/keynotes#play-the-first-note' },
+  { moment: 'Pitching and client conversations', keynote: 'The Ask', href: '/keynotes#the-ask' },
+  { moment: 'Speaking up and raising issues', keynote: 'Say It in the Room', href: '/keynotes#say-it-in-the-room' },
+  { moment: 'A graduate\'s first year of speaking up', keynote: 'Your First Note', href: '/keynotes#your-first-note' },
+];
+
+// Storytelling workshop quotes shown beside the Communication Workshops service
+const WORKSHOP_QUOTES = [
+  { name: 'Amanda' },
+  { name: 'Adam', text: 'I wanted something structured to tell me how to tell stories and that’s exactly what I got. I would recommend Shane to anyone who wants storytelling or public speaking.' },
+];
 
 const OFFERINGS = [
   {
     title: 'Keynote Speaking',
-    body: 'Four keynotes on performing under pressure, for conferences, all-hands, sales teams and graduate programs.',
+    body: 'Four keynotes on performing under pressure and speaking up, for conferences, all-hands, sales teams and graduate programs.',
     link: { href: '/keynotes', label: 'See the keynotes' },
     icon: <><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" /></>,
   },
   {
-    title: 'Corporate Workshops',
-    body: 'Half-day and full-day workshops where teams practise their own pressure moments: the pitch, the feedback conversation, speaking up in the meeting.',
+    title: 'Communication Workshops',
+    body: 'Half-day and full-day workshops where teams practise the moments that matter to them: presenting with confidence, storytelling, speaking up in meetings, and difficult client and stakeholder conversations.',
     link: { href: '/contact', label: 'Enquire' },
     icon: <><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
   },
@@ -49,15 +65,30 @@ export default function Home() {
             <p className="eyebrow">{TAGLINE}</p>
             <h1>Perform under pressure. Before you feel ready.</h1>
             <p className="hero-sub">
-              Keynotes for conferences, professional associations, companies,
-              sales teams, leaders and graduate programs. Shane helps people
-              back themselves when it counts: the pitch, the hard conversation,
-              the moment you&apos;re not sure you&apos;re ready.
+              Keynotes and workshops that help people speak up, present and
+              back themselves in the conversations that matter: the pitch, the
+              board presentation, the question in a room full of directors, the
+              hard conversation with a client.
             </p>
             <div className="btn-row">
               <a href="#watch" className="btn btn-light">Watch Shane live</a>
               <Link href="/contact" className="btn btn-ghost-light">Check availability</Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== MOMENTS STRIP ===== */}
+      <section className="moments">
+        <div className="container">
+          <p className="eyebrow">Built for the moments that count</p>
+          <div className="moments-grid">
+            {MOMENTS.map((m) => (
+              <Link key={m.href} href={m.href} className="moment-card">
+                <span className="moment-title">{m.moment}</span>
+                <span className="moment-keynote">{m.keynote} <span aria-hidden="true">→</span></span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -89,7 +120,7 @@ export default function Home() {
       {/* ===== TEDX TALK ===== */}
       <section className="intro" id="watch">
         <p className="eyebrow center">Watch Shane live</p>
-        <h2 className="display-2 center">Don&apos;t Wait For Courage</h2>
+        <h2 className="display-2 center">Shane at TEDxYarram</h2>
         <div className="intro-video" data-reveal>
           <VideoPoster id="tvYKI7Rdvek" title="Shane Ting | TEDxYarram" />
         </div>
@@ -104,6 +135,10 @@ export default function Home() {
             As AI takes on the routine work, what&apos;s left is the human part:
             making the call, pitching the idea, having the conversation. Nobody
             feels fully ready for those moments.
+          </p>
+          <p className="why-lead why-lead-strong">
+            Most people know what good looks like. Doing it with the room
+            watching is the hard part.
           </p>
           <div className="why-grid">
             <div className="why-card" data-reveal>
@@ -125,7 +160,7 @@ export default function Home() {
       />
 
       {/* ===== OFFERINGS ===== */}
-      <section className="offerings">
+      <section className="offerings" id="workshops">
         <div className="container">
           <p className="eyebrow center">Services</p>
           <h2 className="display-2 center">How we work together</h2>
@@ -140,6 +175,20 @@ export default function Home() {
                 <Link href={o.link.href} className="text-link">{o.link.label}</Link>
               </div>
             ))}
+          </div>
+          <div className="workshop-quotes">
+            <p className="eyebrow">From the storytelling workshops</p>
+            <div className="workshop-quotes-grid">
+              {WORKSHOP_QUOTES.map((q) => {
+                const t = findTestimonial(q.name);
+                return (
+                  <figure className="keynote-quote" key={q.name}>
+                    <blockquote>&ldquo;{q.text || t.quote}&rdquo;</blockquote>
+                    <figcaption>{t.name}, {t.role}</figcaption>
+                  </figure>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -36,7 +36,7 @@ const TALKS = [
     id: '-yhiVtXc1xE',
     eyebrow: 'Live Talk',
     title: 'Notion Market Sydney',
-    meta: 'How to Be Courageous: full talk',
+    meta: 'Full talk',
   },
 ];
 

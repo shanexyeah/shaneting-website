@@ -45,6 +45,17 @@ export default function Contact() {
                   <input id="org" name="organization" type="text" />
                 </div>
                 <div className="form-field">
+                  <label htmlFor="audience">Audience</label>
+                  <select id="audience" name="audience" defaultValue="">
+                    <option value="" disabled>Select one</option>
+                    <option>Conference / Association</option>
+                    <option>Company / Team</option>
+                    <option>Graduate program</option>
+                    <option>School / Community club</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div className="form-field">
                   <label htmlFor="date">Approximate Event Date</label>
                   <input id="date" name="date" type="text" placeholder="e.g. March 2027" />
                 </div>
@@ -79,11 +90,12 @@ export default function Contact() {
               </p>
               <br />
               <h3>What I speak on</h3>
-              <p><Link href="/keynotes" className="text-link">Play the First Note: Performing Under Pressure</Link></p>
-              <p><Link href="/keynotes" className="text-link">The Ask: Backing Yourself in Front of Clients</Link></p>
-              <p><Link href="/keynotes" className="text-link">Say It in the Room</Link></p>
-              <p><Link href="/keynotes" className="text-link">Your First Note: Backing Yourself Early</Link></p>
-              <p>Workshops: storytelling and communicating with confidence</p>
+              <p><Link href="/keynotes#play-the-first-note" className="text-link">Play the First Note: Performing Under Pressure</Link></p>
+              <p><Link href="/keynotes#the-ask" className="text-link">The Ask: Backing Yourself in Front of Clients</Link></p>
+              <p><Link href="/keynotes#say-it-in-the-room" className="text-link">Say It in the Room</Link></p>
+              <p><Link href="/keynotes#your-first-note" className="text-link">Your First Note: Speaking Up Early</Link></p>
+              <p><Link href="/#workshops" className="text-link">Workshops: storytelling and communicating with confidence</Link></p>
+              <p><Link href="/graduate-programs" className="text-link">Graduate programs</Link></p>
               <p><Link href="/schools-community" className="text-link">Schools &amp; Community talks</Link></p>
               <p>Custom topics for corporate events.</p>
             </div>
