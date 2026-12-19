@@ -129,16 +129,28 @@ export default function Home() {
         <div className="vinh-grid">
           <div className="vinh-copy" data-reveal>
             <p className="eyebrow">Vinh Giang&apos;s STAGE workshop</p>
-            <h3>Presenting in front of Vinh Giang</h3>
+            <figure className="vinh-quote">
+              <blockquote>
+                &ldquo;In the course of my entire career, I have never had
+                someone come on stage where I have zero feedback. That is a
+                testament to your commitment to mastery.&rdquo;
+              </blockquote>
+              <figcaption>Vinh Giang</figcaption>
+            </figure>
             <p>
               Vinh Giang is a New York Times bestselling author and
               world-renowned speaker, with more than 20 million followers
-              across platforms.
+              across platforms. Shane presented at Vinh&apos;s in-person STAGE
+              workshop in Melbourne in 2026.
             </p>
-            <p>
-              Shane presented at Vinh&apos;s in-person STAGE workshop in
-              Melbourne in 2026.
-            </p>
+            <a
+              href="https://www.youtube.com/watch?v=8mDYJ7fh6R4&t=743s"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              Hear him say it (12:23)
+            </a>
           </div>
           <div className="vinh-video" data-reveal style={{ '--reveal-delay': '80ms' }}>
             <VideoPoster id="8mDYJ7fh6R4" title="Shane Ting | Vinh Giang's STAGE workshop, Melbourne 2026" />

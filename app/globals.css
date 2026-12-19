@@ -218,9 +218,12 @@ button { font: inherit; }
   border-top: 1px solid rgba(255,255,255,0.12);
   display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: center;
 }
-.vinh-copy h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.05; letter-spacing: -0.05em; margin-bottom: 24px; }
-.vinh-copy p:not(.eyebrow) { font-size: 1.1rem; line-height: 1.65; color: rgba(255,255,255,0.72); margin-bottom: 14px; max-width: 460px; }
-@media (max-width: 900px) {
+.vinh-quote { margin-bottom: 28px; }
+.vinh-quote blockquote { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 2.5vw, 2.1rem); line-height: 1.15; letter-spacing: -0.04em; }
+.vinh-quote figcaption { margin-top: 16px; font-size: 0.95rem; font-weight: 500; }
+.vinh-copy p:not(.eyebrow) { font-size: 1.05rem; line-height: 1.65; color: rgba(255,255,255,0.72); margin-bottom: 20px; max-width: 480px; }
+.vinh-copy .text-link { color: var(--white); font-weight: 500; }
+.vinh-copy .text-link:focus-visible { outline-color: var(--white); }@media (max-width: 900px) {
   .vinh-grid { grid-template-columns: 1fr; gap: 32px; margin-top: 64px; padding-top: 64px; }
 }
 .video-poster { position: relative; aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; background: #111; }
