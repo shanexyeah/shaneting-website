@@ -21,6 +21,12 @@ const TALKS = [
     meta: 'TEDx University Of Sydney: full talk',
   },
   {
+    id: '8mDYJ7fh6R4',
+    eyebrow: 'Live Talk',
+    title: 'Vinh Giang\'s STAGE workshop',
+    meta: 'Melbourne 2026: full presentation',
+  },
+  {
     id: 'yuuRUg8szmM',
     eyebrow: 'Live Talk',
     title: 'Knox Grammar School',

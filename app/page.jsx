@@ -47,6 +47,7 @@ const OFFERINGS = [
 const TALKS = [
   { id: 'tvYKI7Rdvek', caption: 'TEDxYarram, full talk' },
   { id: 'WhESr1RYXNw', caption: 'TEDx University Of Sydney, full talk' },
+  { id: '8mDYJ7fh6R4', caption: 'Vinh Giang\'s STAGE workshop, Melbourne' },
   { id: 'yuuRUg8szmM', caption: 'Knox Grammar School, Year 8 keynote' },
   { id: 'NDJPY77ACyA', caption: 'TARA Anglican School, Year 9 keynote' },
   { id: 'z2j07G0d57M', caption: 'Storytelling workshop, participant reactions' },
@@ -123,6 +124,25 @@ export default function Home() {
         <h2 className="display-2 center">Shane at TEDxYarram</h2>
         <div className="intro-video" data-reveal>
           <VideoPoster id="tvYKI7Rdvek" title="Shane Ting | TEDxYarram" />
+        </div>
+
+        <div className="vinh-grid">
+          <div className="vinh-copy" data-reveal>
+            <p className="eyebrow">Vinh Giang&apos;s STAGE workshop</p>
+            <h3>Presenting in front of Vinh Giang</h3>
+            <p>
+              Vinh Giang is a New York Times bestselling author and
+              world-renowned speaker, with more than 20 million followers
+              across platforms.
+            </p>
+            <p>
+              Shane presented at Vinh&apos;s in-person STAGE workshop in
+              Melbourne in 2026.
+            </p>
+          </div>
+          <div className="vinh-video" data-reveal style={{ '--reveal-delay': '80ms' }}>
+            <VideoPoster id="8mDYJ7fh6R4" title="Shane Ting | Vinh Giang's STAGE workshop, Melbourne 2026" />
+          </div>
         </div>
       </section>
 
